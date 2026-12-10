@@ -102,9 +102,7 @@ public class ScopusEmailReader implements RequestHandler<S3Event, Set<URI>> {
   private Set<URI> extractUrisFromMessage(S3Event event, Message message) {
     var messageReader =
         new MultipartReader(message, extractBucketName(event), extractObjectKey(event));
-    var scopusEmail = messageReader.extractScopusURL();
-    LOGGER.info("Found the following URIS {}", scopusEmail);
-    return scopusEmail;
+    return messageReader.extractScopusURL();
   }
 
   private Message extractMessage(S3Event event, String emailString) {
