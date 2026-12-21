@@ -17,6 +17,8 @@ public class ZipFileRetriever implements FileRetriever {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(ZipFileRetriever.class);
 
+  private static final String REQUEST_FAILED_MESSAGE = "Request failed with status code: {}";
+
   private final HttpClient httpClient;
 
   public ZipFileRetriever(HttpClient httpClient) {
@@ -40,10 +42,7 @@ public class ZipFileRetriever implements FileRetriever {
 
   private InputStream getBodyFromResponse(HttpResponse<InputStream> response) {
     if (response.statusCode() != HttpURLConnection.HTTP_OK) {
-      LOGGER.error(
-          "Request failed with status code: {}, for url: {}",
-          response.statusCode(),
-          response.request().uri().toString());
+      LOGGER.error(REQUEST_FAILED_MESSAGE, response.statusCode());
       throw new RuntimeException("Request failed with status code: " + response.statusCode());
     }
     return response.body();
